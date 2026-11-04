@@ -7,6 +7,7 @@ enum WindowOrderPersistence {
         let windowTitle: String
         let lastAccessedTime: Date
         let creationTime: Date
+        let minimizedTime: Date?
 
         var key: String {
             "\(bundleIdentifier)|\(windowTitle)"
@@ -39,7 +40,8 @@ enum WindowOrderPersistence {
                 bundleIdentifier: bundleId,
                 windowTitle: window.windowName ?? "",
                 lastAccessedTime: window.lastAccessedTime,
-                creationTime: window.creationTime
+                creationTime: window.creationTime,
+                minimizedTime: window.minimizedTime
             )
             entries.append(entry)
         }

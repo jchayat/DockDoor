@@ -1282,6 +1282,9 @@ extension WindowUtil {
                 isMinimized: minimizedState,
                 isHidden: hiddenState
             )
+            if minimizedState {
+                windowInfo.minimizedTime = persistedData?.minimizedTime
+            }
 
             if let image = try? await captureWindowImage(window: window) {
                 windowInfo.image = image
@@ -1469,6 +1472,9 @@ extension WindowUtil {
             isHidden: hiddenState
         )
         info.windowName = windowTitle
+        if minimizedState {
+            info.minimizedTime = persistedData?.minimizedTime
+        }
         if let position = attributes.position, let size = attributes.size {
             info.frame = CGRect(origin: position, size: size)
         }
