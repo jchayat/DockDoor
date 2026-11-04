@@ -23,6 +23,7 @@ struct WindowInfo: Identifiable, Hashable {
     var spaceID: Int?
     var screenIdentifier: String?
     var lastAccessedTime: Date
+    var minimizedTime: Date?
     var creationTime: Date
     var imageCapturedTime: Date
     var isMinimized: Bool

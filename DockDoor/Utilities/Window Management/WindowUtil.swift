@@ -1851,9 +1851,15 @@ extension WindowUtil {
                     result.0.append(window)
                 }
             }
-            // Oldest first, so the most recently minimized window is last and quickest to reach going backwards
-            let reverseRecent = sortOrder == .recentlyUsed && Defaults[.reverseRecentlyUsedForMinimized]
-            sortedWindows = visible + (reverseRecent ? Array(minimizedOrHidden.reversed()) : minimizedOrHidden)
+            // Oldest first, so the most recently minimized window is last and quickest to reach going backwards.
+            // Hidden windows, and windows minimized before launch, fall back to when they last had focus.
+            if sortOrder == .recentlyUsed, Defaults[.reverseRecentlyUsedForMinimized] {
+                sortedWindows = visible + minimizedOrHidden.sorted {
+                    ($0.minimizedTime ?? $0.lastAccessedTime) < ($1.minimizedTime ?? $1.lastAccessedTime)
+                }
+            } else {
+                sortedWindows = visible + minimizedOrHidden
+            }
         }
 
         return sortedWindows

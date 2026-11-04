@@ -355,10 +355,12 @@ class WindowManipulationObservers {
         case kAXWindowMiniaturizedNotification, kAXWindowDeminiaturizedNotification:
             let windowID = try? element.cgWindowId()
             let minimizedState = try? element.isMinimized()
+            let minimizedAt: Date? = minimizedState == true && Defaults[.sortMinimizedToEnd] ? Date() : nil
             handleWindowEvent(element: element, app: app, notification: notificationName, validate: true) {
                 { windowSet in
                     Self.update(windowSet: &windowSet, matching: windowID, element: element) { window in
                         window.isMinimized = minimizedState ?? false
+                        window.minimizedTime = minimizedAt
                     }
                 }
             }
