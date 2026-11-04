@@ -101,7 +101,8 @@ enum DockDoorCommands {
             .filter { $0.app.processIdentifier == frontmostApp.processIdentifier }
             .sorted { $0.lastAccessedTime > $1.lastAccessedTime }
 
-        return appWindows.first
+        // A just-minimized window can be the newest, so prefer a visible one
+        return appWindows.first { !$0.isMinimized } ?? appWindows.first
     }
 
     // MARK: - Preview Commands
