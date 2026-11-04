@@ -69,6 +69,15 @@ enum SettingsSearchCatalog {
             icon: "arrow.down.to.line"
         ),
         SettingsSearchItem(
+            id: "general.reverseMinimizedOrder",
+            title: String(localized: "Reverse recently used sorting for minimized/hidden"),
+            description: String(localized: "With Recently Used ordering, the most recently minimized window will be last, so it can be quickly selected by going backwards."),
+            keywords: ["minimized", "hidden", "reverse", "recent", "order", "backward"],
+            tab: "General",
+            section: String(localized: "Application Basics"),
+            icon: "arrow.down.to.line"
+        ),
+        SettingsSearchItem(
             id: "general.activeAppIndicator",
             title: String(localized: "Show active app indicator below dock icon"),
             description: String(localized: "Displays a colored line below the currently active application's dock icon."),

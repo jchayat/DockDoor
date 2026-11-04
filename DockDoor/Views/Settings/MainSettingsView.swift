@@ -7,6 +7,7 @@ struct MainSettingsView: View {
     @Default(.showMenuBarIcon) var showMenuBarIcon
     @Default(.showAnimations) var showAnimations
     @Default(.sortMinimizedToEnd) var sortMinimizedToEnd
+    @Default(.reverseRecentlyUsedForMinimized) var reverseRecentlyUsedForMinimized
     @Default(.showSettingsDescriptions) var showSettingsDescriptions
 
     var body: some View {
@@ -63,6 +64,14 @@ struct MainSettingsView: View {
             })
             .settingsAnnotation("Minimized and hidden windows will appear after all visible windows in previews and switcher.")
             .settingsSearchTarget("general.sortMinimized")
+
+            if sortMinimizedToEnd {
+                Toggle(isOn: $reverseRecentlyUsedForMinimized, label: {
+                    Text("Reverse recently used sorting for minimized/hidden")
+                })
+                .settingsAnnotation("With Recently Used ordering, the most recently minimized window will be last, so it can be quickly selected by going backwards.")
+                .settingsSearchTarget("general.reverseMinimizedOrder")
+            }
         }
     }
 
@@ -144,6 +153,7 @@ struct MainSettingsView: View {
                 Defaults[.ignoreAppsWithSingleWindowInCmdTab] = Defaults.Keys.ignoreAppsWithSingleWindowInCmdTab.defaultValue
                 Defaults[.useClassicWindowOrdering] = Defaults.Keys.useClassicWindowOrdering.defaultValue
                 Defaults[.startOnLastWindowWhenOpeningBackward] = Defaults.Keys.startOnLastWindowWhenOpeningBackward.defaultValue
+                Defaults[.reverseRecentlyUsedForMinimized] = Defaults.Keys.reverseRecentlyUsedForMinimized.defaultValue
                 Defaults[.limitSwitcherToFrontmostApp] = Defaults.Keys.limitSwitcherToFrontmostApp.defaultValue
                 Defaults[.fullscreenAppBlacklist] = Defaults.Keys.fullscreenAppBlacklist.defaultValue
 
