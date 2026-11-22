@@ -600,6 +600,10 @@ final class DockObserver {
             return nil
         }
 
+        if previewCoordinator.isDockRevealActive, !isPointOverDockItem(DockObserver.getMousePosition(), item: hoveredItem) {
+            return nil
+        }
+
         return hoveredItem
     }
 
@@ -915,7 +919,7 @@ final class DockObserver {
         if type == .leftMouseDown, appUnderMouse.dockItemElement != nil {
             DispatchQueue.main.async { [weak self] in
                 self?.previewCoordinator.cancelPendingShow()
-                self?.previewCoordinator.restoreDockAutoHideState()
+                self?.previewCoordinator.releaseDockReveal()
             }
         }
 

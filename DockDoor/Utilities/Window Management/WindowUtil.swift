@@ -126,7 +126,7 @@ enum WindowAction: String, Hashable, CaseIterable, Defaults.Serializable {
 
     /// Actions that can be assigned to trackpad gestures
     static var gestureActions: [WindowAction] {
-        [.none, .close, .minimize, .maximize, .toggleFullScreen, .hide, .quit,
+        [.none, .close, .minimize, .maximize, .toggleFullScreen, .hide, .quit, .bringToCurrentSpace,
          .fillLeftHalf, .fillRightHalf, .fillTopHalf, .fillBottomHalf,
          .fillTopLeftQuarter, .fillTopRightQuarter, .fillBottomLeftQuarter, .fillBottomRightQuarter, .center]
     }
@@ -224,10 +224,17 @@ enum WindowAction: String, Hashable, CaseIterable, Defaults.Serializable {
             return .dismissed
 
         case .bringToCurrentSpace:
-            if WindowUtil.moveWindowToCurrentManagedSpace(window) {
-                return .dismissed
+            guard WindowUtil.moveWindowToCurrentManagedSpace(window) else { return .noChange }
+            if window.app.isHidden {
+                window.app.unhide()
             }
-            return .noChange
+            if window.isMinimized {
+                var updatedWindow = window
+                _ = updatedWindow.toggleMinimize()
+            } else {
+                window.bringToFront()
+            }
+            return .dismissed
 
         case .fillLeftHalf:
             window.fillLeftHalf()
@@ -899,9 +906,7 @@ extension WindowUtil {
                 pid: window.app.processIdentifier,
                 frame: window.frame,
                 recency: window.lastAccessedTime,
-                groupable: !window.isMinimized
-                    && !window.isHidden
-                    && !window.isWindowlessApp
+                groupable: !window.isWindowlessApp
                     && window.frame.width > 0
                     && window.frame.height > 0,
                 isOnScreen: onScreenIDs.contains(window.id)
@@ -1646,10 +1651,19 @@ extension WindowUtil {
     private static func quitBlockReason(for app: NSRunningApplication) -> String? {
         if isScreenLocked { return "screen locked" }
         if app.activationPolicy != .regular { return "not a regular app" }
-        if let bundleIdentifier = app.bundleIdentifier,
-           Defaults[.quitAppOnWindowCloseExcludedApps].contains(bundleIdentifier)
-        {
-            return "excluded"
+        switch Defaults[.quitAppOnWindowCloseScope] {
+        case .allExceptSelected:
+            if let bundleIdentifier = app.bundleIdentifier,
+               Defaults[.quitAppOnWindowCloseExcludedApps].contains(bundleIdentifier)
+            {
+                return "excluded"
+            }
+        case .onlySelected:
+            guard let bundleIdentifier = app.bundleIdentifier,
+                  Defaults[.quitAppOnWindowCloseIncludedApps].contains(bundleIdentifier)
+            else {
+                return "not selected"
+            }
         }
         return nil
     }
