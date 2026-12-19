@@ -361,7 +361,6 @@ class WindowManipulationObservers {
         case kAXWindowMiniaturizedNotification, kAXWindowDeminiaturizedNotification:
             let windowID = try? element.cgWindowId()
             let minimizedState = try? element.isMinimized()
-            // Count minimizing as the window's latest use, so the reversed order puts the most recently minimized window last
             let minimizedAt: Date? = minimizedState == true && Defaults[.sortMinimizedToEnd] ? Date() : nil
             handleWindowEvent(element: element, app: app, notification: notificationName, validate: true) {
                 { windowSet in

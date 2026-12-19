@@ -491,7 +491,6 @@ extension WindowUtil {
 
         let windows = desktopSpaceWindowCacheManager.readCache(pid: app.processIdentifier)
         let appWindows = windows.filter { !$0.isWindowlessApp }
-        // Prefer a visible window, so a window the user just minimized isn't restored while others are visible
         let visibleWindows = appWindows.filter { !$0.isMinimized }
         let mostRecentWindow = (visibleWindows.isEmpty ? appWindows : visibleWindows).max { first, second in
             first.lastAccessedTime < second.lastAccessedTime
