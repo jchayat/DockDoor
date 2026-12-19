@@ -223,6 +223,7 @@ extension Defaults.Keys {
     static let useMonochromeTrafficLights = Key<Bool>("useMonochromeTrafficLights", default: false)
     static let trafficLightButtonScale = Key<CGFloat>("trafficLightButtonScale", default: 1.0)
     static let showMinimizedHiddenLabels = Key<Bool>("showMinimizedHiddenLabels", default: true)
+    static let showControlsOnMinimizedHidden = Key<Bool>("showControlsOnMinimizedHidden", default: true)
     static let showSpaceNumber = Key<Bool>("showSpaceNumber", default: false)
 
     // MARK: - Window Switcher Appearance Settings
@@ -563,7 +564,6 @@ enum WindowSwitcherPlacementStrategy: String, CaseIterable, Defaults.Serializabl
     }
 }
 
-// Stored as useClassicWindowOrdering + startOnLastWindowWhenOpeningBackward, not as its own key
 enum SwitcherInitialSelection: CaseIterable, Identifiable {
     case first
     case second
